@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Book Appointment{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="row justify-content-center"><div class="col-lg-7">
+    <div class="card form-card p-4">
+      <h3 class="fw-bold mb-1"><i class="bi bi-calendar-plus text-primary me-2"></i>Book an appointment</h3>
+      <p class="text-muted">Choose a doctor, date and time.</p>
+      <form method="post">
+        <div class="mb-3"><label class="form-label">Doctor</label>
+          <select name="doctor_id" class="form-select" required>
+            <option value="">-- Select a doctor --</option>
+            {% for d in doctors %}
+              <option value="{{ d.id }}" {{ 'selected' if selected == d.id|string }}>{{ d.name }} - {{ d.specialty }}</option>
+            {% endfor %}
+          </select></div>
+        <div class="row">
+          <div class="col-md-6 mb-3"><label class="form-label">Date</label>
+            <input type="date" name="appointment_date" class="form-control" min="{{ today }}" required></div>
+          <div class="col-md-6 mb-3"><label class="form-label">Time</label>
+            <select name="appointment_time" class="form-select" required>
+              <option value="">-- Select time --</option>
+              {% for s in slots %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+            </select></div>
+        </div>
+        <div class="mb-3"><label class="form-label">Reason for visit</label>
+          <textarea name="reason" rows="3" class="form-control" maxlength="300"></textarea></div>
+        <button class="btn btn-primary w-100">Confirm Appointment</button>
+      </form>
+    </div>
+  </div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero text-white">
+  <div class="container py-5">
+    <div class="row align-items-center py-4">
+      <div class="col-lg-7">
+        <span class="badge bg-light text-primary mb-3">Trusted Healthcare</span>
+        <h1 class="display-4 fw-bold">Your health, scheduled with ease.</h1>
+        <p class="lead mb-4">Book appointments with experienced doctors in a few clicks. No queues, no phone calls.</p>
+        {% if g.user %}
+          <a href="{{ url_for('book') if g.user.role != 'admin' else url_for('admin') }}" class="btn btn-light btn-lg me-2">
+            <i class="bi bi-calendar-plus me-1"></i>{{ 'Book Appointment' if g.user.role != 'admin' else 'Admin Dashboard' }}
+          </a>
+        {% else %}
+          <a href="{{ url_for('register') }}" class="btn btn-light btn-lg me-2">Get Started</a>
+          <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">Login</a>
+        {% endif %}
+      </div>
+      <div class="col-lg-5 d-none d-lg-block text-center">
+        <i class="bi bi-hospital hero-icon"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container my-5">
+  <div class="row g-4 text-center">
+    <div class="col-md-4"><div class="card feature-card h-100 p-4">
+      <i class="bi bi-person-check feature-icon"></i><h5 class="mt-3">Choose Your Doctor</h5>
+      <p class="text-muted mb-0">Browse specialists and pick the right one for you.</p></div></div>
+    <div class="col-md-4"><div class="card feature-card h-100 p-4">
+      <i class="bi bi-calendar-check feature-icon"></i><h5 class="mt-3">Pick a Date &amp; Time</h5>
+      <p class="text-muted mb-0">Flexible half-hour slots from 9:00 AM to 5:00 PM.</p></div></div>
+    <div class="col-md-4"><div class="card feature-card h-100 p-4">
+      <i class="bi bi-shield-lock feature-icon"></i><h5 class="mt-3">Secure &amp; Private</h5>
+      <p class="text-muted mb-0">Passwords are hashed and your data stays safe.</p></div></div>
+  </div>
+</section>
+
+<section class="container my-5">
+  <h2 class="text-center fw-bold section-title mb-4">Our Doctors</h2>
+  <div class="row g-4">
+    {% for d in doctors %}
+    <div class="col-sm-6 col-lg-4">
+      <div class="card doctor-card h-100 text-center p-4">
+        <div class="avatar mx-auto mb-3"><i class="bi bi-person-fill"></i></div>
+        <h5 class="mb-1">{{ d.name }}</h5>
+        <p class="text-primary mb-1">{{ d.specialty }}</p>
+        <p class="text-muted small">{{ d.experience }} years experience</p>
+        <a href="{{ url_for('book', doctor_id=d.id) }}" class="btn btn-primary btn-sm mt-auto">Book Now</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

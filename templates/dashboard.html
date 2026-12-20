@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+      <h2 class="fw-bold mb-0">Hello, {{ g.user.name }} 👋</h2>
+      <p class="text-muted mb-0">Here is your health schedule at a glance.</p>
+    </div>
+    <a href="{{ url_for('book') }}" class="btn btn-primary"><i class="bi bi-calendar-plus me-1"></i>Book Appointment</a>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="card stat-card p-3"><div class="stat-num">{{ upcoming|length }}</div><div class="text-muted">Upcoming</div></div></div>
+    <div class="col-md-4"><div class="card stat-card p-3"><div class="stat-num">{{ total }}</div><div class="text-muted">Total booked</div></div></div>
+    <div class="col-md-4"><div class="card stat-card p-3"><div class="stat-num">{{ cancelled }}</div><div class="text-muted">Cancelled</div></div></div>
+  </div>
+
+  <div class="card form-card p-4">
+    <h5 class="fw-bold mb-3">Upcoming appointments</h5>
+    {% if upcoming %}
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead><tr><th>Doctor</th><th>Date</th><th>Time</th><th></th></tr></thead>
+        <tbody>
+        {% for a in upcoming %}
+          <tr>
+            <td><strong>{{ a.doctor_name }}</strong><br><small class="text-muted">{{ a.specialty }}</small></td>
+            <td>{{ a.appointment_date }}</td><td>{{ a.appointment_time }}</td>
+            <td class="text-end">
+              <form method="post" action="{{ url_for('cancel', appointment_id=a.id) }}" data-confirm="Cancel this appointment?">
+                <button class="btn btn-outline-danger btn-sm">Cancel</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      <p class="text-muted mb-0">No upcoming appointments. <a href="{{ url_for('book') }}">Book one now</a>.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
